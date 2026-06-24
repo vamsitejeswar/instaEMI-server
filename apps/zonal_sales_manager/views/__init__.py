@@ -1,0 +1,1 @@
+from apps.zonal_sales_manager.views.zonal_sales_view import *

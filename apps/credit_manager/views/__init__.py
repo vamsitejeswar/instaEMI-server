@@ -1,0 +1,1 @@
+from apps.credit_manager.views.credit_manager_views import *

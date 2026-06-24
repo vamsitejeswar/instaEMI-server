@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIBIL Consent Withdrawal Confirmation</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .email-wrapper {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 35px 40px;
+            border: 1px solid #e5e7eb;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1a1a1a;
+            font-size: 22px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 12px 0;
+            font-size: 15px;
+        }
+
+        .details-box {
+            margin: 25px 0;
+            padding: 18px 20px;
+            background: #f8fafc;
+            border-left: 4px solid #0d6efd;
+        }
+
+        .details-box ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+
+        .details-box li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0d6efd;
+            color: white !important;
+            padding: 10px 22px;
+            text-decoration: none;
+            margin-top: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="email-wrapper">
+
+    <h2>Confirmation: CIBIL Consent Withdrawal Approved</h2>
+
+    <p>
+        Dear <strong>{{ customer_name|default:"Customer" }}</strong>,
+    </p>
+
+    <p>
+        This is to confirm that your request to withdraw CIBIL consent has been 
+        <strong>accepted and processed successfully</strong>. Your consent has now been revoked as per your instruction.
+    </p>
+
+    <div class="details-box">
+        <ul>
+            <li><strong>Request ID:</strong> {{ withdrawal_request_id|default:"9f3d7c52-0b91-4a2d-9db5-8e3a7d7aa4b4" }}</li>
+
+            <li><strong>Reason:</strong>
+                {% if reason %}
+                    {{ reason }}
+                {% else %}
+                   I do not want my credit information to be used or stored anymore.
+                {% endif %}
+            </li>
+
+            <li><strong>Status:</strong> {{ status|default:"Accepted" }}</li>
+
+            <li><strong>Processed At:</strong> {{ processed_at|default:"2025-11-13 01:14:02" }}</li>
+        </ul>
+    </div>
+
+    <p>
+        All CIBIL-related information linked to your account has been securely deleted in accordance with your request.
+    </p>
+
+    <p>
+        For any further assistance, please feel free to contact our support team.
+    </p>
+
+    <a href="https://www.instaemi.com" class="btn">Visit InstaEMI</a>
+
+    <div class="footer">
+        © 2025 InstaEMI.com | All Rights Reserved
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIBIL Withdrawal Request Accepted</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9f9fb;
+            margin: 0;
+            padding: 0;
+            color: #444;
+        }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 25px 30px;
+        }
+        .content h3 {
+            color: #2c3e50;
+        }
+        .request-details {
+            background: #e9f7ef;
+            padding: 15px 20px;
+            border-left: 5px solid #43cea2;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .request-details li {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #43cea2;
+            color: #fff !important;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #36b087;
+        }
+        .footer {
+            background: #f4f6f8;
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>✅ CIBIL Consent Withdrawal Request Accepted</h2>
+    </div>
+    <div class="content">
+        <p>Dear <strong>{{ customer_name }}</strong>,</p>
+        <p>We’re pleased to inform you that your CIBIL withdrawal request has been <strong>approved</strong> and processed successfully.</p>
+
+        <div class="request-details">
+            <ul>
+                <li><strong>Request ID:</strong> {{ withdrawal_request_id }}</li>
+                <li><strong>Reason:</strong> {{ reason }}</li>
+                <li><strong>Status:</strong> {{ status }}</li>
+                <li><strong>Processed At:</strong> {{ processed_at }}</li>
+            </ul>
+        </div>
+
+        <p>All CIBIL-related data associated with your account has been securely deleted as per your request.  
+        Thank you for your trust in InstaEMI.</p>
+
+        <p style="text-align:center;">
+            <a href="https://www.instaemi.com" class="button">Visit InstaEMI</a>
+        </p>
+
+        <p>Warm regards,<br><strong>The InstaEMI Team</strong></p>
+    </div>
+    <div class="footer">
+        &copy; 2025 InstaEMI.com | All rights reserved
+    </div>
+</div>
+</body>
+</html> {% endcomment %}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIBIL Withdrawal Request Rejected</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9f9fb;
+            margin: 0;
+            padding: 0;
+            color: #444;
+        }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 25px 30px;
+        }
+        .request-details {
+            background: #fff0f0;
+            padding: 15px 20px;
+            border-left: 5px solid #ff4b2b;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .request-details li {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #ff4b2b;
+            color: #fff !important;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #e63e24;
+        }
+        .footer {
+            background: #f4f6f8;
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>❌ CIBIL Withdrawal Request Rejected</h2>
+    </div>
+    <div class="content">
+        <p>Dear <strong>{{ customer_name }}</strong>,</p>
+        <p>We regret to inform you that your CIBIL withdrawal request has been <strong>rejected</strong>.</p>
+
+        <div class="request-details">
+            <ul>
+                <li><strong>Request ID:</strong> {{ withdrawal_request_id }}</li>
+                <li><strong>Reason:</strong> {{ reason }}</li>
+                <li><strong>Status:</strong> {{ status }}</li>
+                <li><strong>Processed At:</strong> {{ processed_at }}</li>
+                <li><strong>Rejection Reason:</strong> {{ rejection_reason }}</li>
+            </ul>
+        </div>
+
+        <p>If you believe this decision was made in error, please contact our support team to review your case.</p>
+
+        <p style="text-align:center;">
+            <a href="https://www.instaemi.com/support" class="button">Contact Support</a>
+        </p>
+
+        <p>Thank you for understanding,<br><strong>The InstaEMI Team</strong></p>
+    </div>
+    <div class="footer">
+        &copy; 2025 InstaEMI.com | All rights reserved
+    </div>
+</div>
+</body>
+</html>

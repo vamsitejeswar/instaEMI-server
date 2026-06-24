@@ -1,0 +1,1 @@
+from apps.customer.serializers.customer_serializer import *

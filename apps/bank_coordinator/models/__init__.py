@@ -1,0 +1,1 @@
+from apps.bank_coordinator.models.bank_coordinator_models import *
